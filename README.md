@@ -2,6 +2,12 @@
 
 <img width="1536" height="1024" alt="Market Sitemap (multilingual) Плагин мультиязычной XML-карты сайта для товаров" src="https://github.com/user-attachments/assets/a1e75885-ba4d-469b-a576-2ab7928bab2e" />
 
+<ul>
+  <li><strong>ReadMeMore:</strong> <a href="https://abuyfile.com/ru/market/cotonti/plugs/sitemap-market-xml-i18n" target="_blank">https://abuyfile.com/ru/market/cotonti/plugs/sitemap-market-xml-i18n</a></li>
+  <li><strong>Support:</strong> <a href="https://abuyfile.com/forums/cotonti/custom/plugs/" target="_blank">https://abuyfile.com/forums/cotonti/custom/plugs/</a></li>
+  <li><strong>Source:</strong> <a href="https://github.com/webitproff/sitemap-market-xml-i18n-cotonti" target="_blank">https://github.com/webitproff/sitemap-market-xml-i18n-cotonti</a></li>
+</ul>
+
 
 ## 1. Назначение плагина
 
