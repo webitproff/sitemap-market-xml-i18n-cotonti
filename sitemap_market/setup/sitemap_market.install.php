@@ -90,7 +90,7 @@ if (file_exists($robotsFile) && is_writable($robotsFile)) {
  *
  * @param array $rules Массив строк с правилами RewriteRule (включая комментарии)
  */
-function sitemap_add_htaccess_rules($rules) {
+function sitemap_market_add_htaccess_rules($rules) {
     $htaccessFile = './.htaccess';
     if (!file_exists($htaccessFile) || !is_writable($htaccessFile)) {
         return; // файл недоступен – ничего не делаем
@@ -139,7 +139,7 @@ function sitemap_add_htaccess_rules($rules) {
 }
 
 // Вызываем функцию с нужными правилами для sitemap_market
-sitemap_add_htaccess_rules([
+sitemap_market_add_htaccess_rules([
     '# ==========================================================',
     '# Sitemap Market – multilingual sitemap for the Market module (Cotonti)',
     '# https://github.com/webitproff/sitemap-market-xml-i18n-cotonti',
