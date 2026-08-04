@@ -9,7 +9,7 @@
  *
  * Filename:    plugins/sitemap_market/setup/sitemap_market.install.php
  * Plugin URI:  https://abuyfile.com/ru/market/cotonti/plugs/sitemap-market-xml-i18n
- * Support:          https://abuyfile.com/forums/cotonti/custom/plugs/ 
+ * Support:     https://abuyfile.com/forums/cotonti/custom/plugs/
  * Source:      https://github.com/webitproff/sitemap-market-xml-i18n-cotonti
  *
  * Date:       Aug 3, 2026
@@ -31,19 +31,41 @@ if (file_exists($robotsFile) && is_writable($robotsFile)) {
     $lines = file($robotsFile);
     $newLines = [];
 
-    // Формируем URL карты сайта на основе главного URL сайта
-    $sitemapUrl = Cot::$cfg['mainurl'] . '/sitemap-market.xml';
+    // Собираем URL для добавления
+    $baseUrl = rtrim(Cot::$cfg['mainurl'], '/');
 
-    // Удаляем все старые строки, содержащие sitemap-market.xml
-    // (это позволяет избежать дублирования при повторных установках)
+    // Проверяем, работают ли ЧПУ через URLEditor
+    $handyEnabled = cot_plugin_active('urleditor') 
+        && !empty(Cot::$cfg['plugin']['urleditor']['preset']) 
+        && Cot::$cfg['plugin']['urleditor']['preset'] !== 'none';
+
+    if ($handyEnabled) {
+        // ЧПУ включены — добавляем красивые ссылки
+        $sitemapLinks = [
+            $baseUrl . '/index.php?r=sitemap_market',              // основная карта
+            $baseUrl . '/index.php?r=sitemap_market&a=index',      // индекс
+            $baseUrl . '/sitemap-market.xml',
+            $baseUrl . '/sitemap-market-index.xml',
+        ];
+    } else {
+        // ЧПУ отключены — добавляем только прямые ссылки
+        $sitemapLinks = [
+            $baseUrl . '/index.php?r=sitemap_market',              // основная карта
+            $baseUrl . '/index.php?r=sitemap_market&a=index',      // индекс
+        ];
+    }
+
+    // Удаляем все старые строки, содержащие sitemap-market или sitemap_market
     foreach ($lines as $line) {
-        if (stripos($line, 'sitemap-market.xml') === false) {
+        if (stripos($line, 'sitemap-market') === false && stripos($line, 'sitemap_market') === false) {
             $newLines[] = $line;
         }
     }
 
-    // Добавляем новую (или обновлённую) строку Sitemap
-    $newLines[] = "\nSitemap: " . $sitemapUrl . "\n";
+    // Добавляем новые строки Sitemap
+    foreach ($sitemapLinks as $url) {
+        $newLines[] = "\nSitemap: " . $url . "\n";
+    }
 
     // Записываем обновлённое содержимое обратно в robots.txt
     file_put_contents($robotsFile, implode('', $newLines));
