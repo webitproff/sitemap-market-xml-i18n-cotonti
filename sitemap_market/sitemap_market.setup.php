@@ -5,8 +5,8 @@ Code=sitemap_market
 Name=Market Sitemap (multilingual)
 Category=seo
 Description=XML sitemap for Market module with multi-language support (only products)
-Version=1.0.1
-Date=Aug 3Th, 2026
+Version=1.1.1
+Date=Aug 5Th, 2026
 Author=webitproff
 Copyright=Copyright (c) webitproff 2026 | https://github.com/webitproff/sitemap-market-xml-i18n-cotonti
 Notes=ReadMeMore https://abuyfile.com/ru/market/cotonti/plugs/sitemap-market-xml-i18n
@@ -42,9 +42,9 @@ defined('COT_CODE') or die('Wrong URL');
  * Support:          https://abuyfile.com/forums/cotonti/custom/plugs/
  * Source:           https://github.com/webitproff/sitemap-market-xml-i18n-cotonti
  * 
- * Date: Aug 3Th, 2026
+ * Date: Aug 5Th, 2026
  * @package sitemap_market
- * @version 1.0.1
+ * @version 1.1.1
  * @author webitproff
  * @copyright Copyright (c) webitproff 2026 | https://github.com/webitproff/sitemap-market-xml-i18n-cotonti
  * @license BSD
