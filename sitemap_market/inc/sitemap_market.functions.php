@@ -17,9 +17,9 @@
  * Support:          https://abuyfile.com/forums/cotonti/custom/plugs/
  * Source:           https://github.com/webitproff/sitemap-market-xml-i18n-cotonti
  * 
- * Date: Aug 3Th, 2026
+ * Date: Aug 5Th, 2026
  * @package sitemap_market
- * @version 1.0.1
+ * @version 1.1.1
  * @author webitproff
  * @copyright Copyright (c) webitproff 2026 | https://github.com/webitproff/sitemap-market-xml-i18n-cotonti
  * @license BSD
@@ -153,22 +153,62 @@ function sitemap_market_parse(&$t, &$items, $item, $perpage, $lang)
  *
  * Источники (в порядке приоритета):
  *   1. Настройка плагина `languages` (строка через запятую).
- *   2. Массив `Cot::$cfg['languages']` (все активные языки сайта).
- *   3. Жёсткий fallback: `['ua']`.
+ *   2. Активные локали из плагина `i18n4marketpro` (параметр `locales`).
+ *   3. Если ничего не найдено — только язык по умолчанию.
  *
- * @return array Список языков, например ['en','ru','pl','ua']
+ * Язык по умолчанию всегда добавляется первым, даже если он отсутствует в списке.
+ *
+ * @return array Список языков, например ['ua', 'en', 'ru', 'pl']
  */
 function sitemap_market_get_languages()
 {
-    $cfg = Cot::$cfg['plugin']['sitemap_market'];
+    $cfg         = Cot::$cfg['plugin']['sitemap_market'];
+    $defaultLang = $cfg['default_lang'] ?? Cot::$cfg['defaultlang'];
+
+    // 1. Языки явно указаны в настройках плагина sitemap_market
     if (!empty($cfg['languages'])) {
         $langs = array_map('trim', explode(',', $cfg['languages']));
-        return array_filter($langs);
+        $langs = array_filter($langs);
+        // Гарантируем, что язык по умолчанию присутствует и идёт первым
+        if (!in_array($defaultLang, $langs)) {
+            array_unshift($langs, $defaultLang);
+        } else {
+            // Убираем его из текущей позиции и вставляем в начало
+            $langs = array_diff($langs, [$defaultLang]);
+            array_unshift($langs, $defaultLang);
+        }
+        return array_values($langs);
     }
-    if (isset(Cot::$cfg['languages']) && is_array(Cot::$cfg['languages'])) {
-        return array_keys(Cot::$cfg['languages']);
+
+    // 2. Языки не указаны — берём все локали из плагина i18n4marketpro,
+    //    но только если этот плагин активен (защита от ошибки, если плагин не установлен)
+    if (cot_plugin_active('i18n4marketpro')) {
+        $i18nLocales = Cot::$cfg['plugin']['i18n4marketpro']['locales'] ?? '';
+        if (!empty($i18nLocales)) {
+            $langs = [];
+            // Формат locales аналогичен плагину i18n: строки вида "ua|Українська" или "en|English"
+            $lines = preg_split('/\r?\n/', $i18nLocales);
+            foreach ($lines as $line) {
+                $parts = explode('|', $line);
+                $code  = trim($parts[0] ?? '');
+                if ($code !== '') {
+                    $langs[$code] = true;
+                }
+            }
+            $langs = array_keys($langs);
+            // Язык по умолчанию — первым
+            if (!in_array($defaultLang, $langs)) {
+                array_unshift($langs, $defaultLang);
+            } else {
+                $langs = array_diff($langs, [$defaultLang]);
+                array_unshift($langs, $defaultLang);
+            }
+            return $langs;
+        }
     }
-    return ['ua'];
+
+    // 3. Если ничего не найдено — только язык по умолчанию
+    return [$defaultLang];
 }
 
 /**
@@ -179,15 +219,21 @@ function sitemap_market_get_languages()
  * (это возможно из‑за работы Cotonti) – если да, дублирование предотвращается.
  *
  * @param  string       $lang   Код языка
- * @param  string       $name   Тип URL (обычно 'market')
+ * @param  string       $name   Тип URL ('market')
  * @param  string|array $params Параметры для cot_url()
- * @return string               Абсолютный URL, например:
- *                              https://yourdomain.com/market/electric-scooters
- *                              https://yourdomain.com/en/market/electric-scooters
+ * @return string               Будем строить Абсолютный URL, например:
+ *        https://yourdomain.com/index.php?e=market&c=books&id=1 вместо /index.php?e=market&c=books&id=1
+ *        https://yourdomain.com/en/books/my-page-item-alias (с ЧПУ) вместо /en/books/my-page-item-alias  
+ *   
+ *    
+ * просто для понимания в догонку мы добавляем COT_ABSOLUTE_URL: Относительный URL, пример:
+ *    $urlparams = empty($item['fieldmrkt_alias']) ? array('c' => $item['fieldmrkt_cat'], 'id' => $id) :
+ *        array('c' => $item['fieldmrkt_cat'], 'al' => $al);
+ *    cot_url('market', $urlparams, '', false, true),
  */
 function sitemap_market_url($lang, $name, $params)
 {
-    $defaultLang = Cot::$cfg['plugin']['sitemap_market']['default_lang'] ?? 'ua';
+    $defaultLang = Cot::$cfg['plugin']['sitemap_market']['default_lang'] ?? Cot::$cfg['defaultlang'] ?? 'ru';
     $relative    = cot_url($name, $params);
     // Убираем ведущий слеш для удобства
     $relative    = ltrim($relative, '/');
@@ -221,7 +267,7 @@ function sitemap_market_url($lang, $name, $params)
 function sitemap_market_index_url($lang)
 {
     $cfg         = Cot::$cfg['plugin']['sitemap_market'];
-    $defaultLang = $cfg['default_lang'] ?? 'ua';
+    $defaultLang = $cfg['default_lang'] ?? Cot::$cfg['defaultlang'] ?? 'ru';
     $usePretty   = !empty($cfg['use_pretty_urls']);
 
     if ($usePretty) {
@@ -261,7 +307,7 @@ function sitemap_market_index_url($lang)
  */
 function sitemap_market_generate_language($lang, $perpage, $cfgPlug, $defaultLang)
 {
-    global $cacheDir;   // определена в sitemap_market.ajax.php
+    global $cacheDir, $db_x;   // $cacheDir определена в sitemap_market.ajax.php, $db_x — в Cotonti
 
     $t     = new XTemplate(cot_tplfile('sitemap_market', 'plug'));
     $items = 0;
@@ -270,11 +316,12 @@ function sitemap_market_generate_language($lang, $perpage, $cfgPlug, $defaultLan
     $translatedCats  = null;   // [code => true] – категории, имеющие перевод
     $translatedItems = null;   // [id   => true] – товары, имеющие перевод
 
-    if ($lang !== $defaultLang) {
+    // Загружаем переводы, только если плагин i18n4marketpro активен и язык не основной
+    if ($lang !== $defaultLang && cot_plugin_active('i18n4marketpro')) {
         // Категории с переводом
         $translatedCats = [];
         $res = Cot::$db->query(
-            "SELECT istructure_code FROM cot_i18n4marketpro_structure WHERE istructure_locale = ?",
+            "SELECT istructure_code FROM " . $db_x . "i18n4marketpro_structure WHERE istructure_locale = ?",
             [$lang]
         );
         while ($row = $res->fetch()) {
@@ -285,7 +332,7 @@ function sitemap_market_generate_language($lang, $perpage, $cfgPlug, $defaultLan
         // Товары с переводом
         $translatedItems = [];
         $res = Cot::$db->query(
-            "SELECT ipage_id FROM cot_i18n4marketpro_pages WHERE ipage_locale = ?",
+            "SELECT ipage_id FROM " . $db_x . "i18n4marketpro_pages WHERE ipage_locale = ?",
             [$lang]
         );
         while ($row = $res->fetch()) {
