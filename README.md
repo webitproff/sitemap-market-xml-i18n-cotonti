@@ -191,3 +191,9 @@ Google сам прочитает индекс и добавит все язык�
 - Плагин не трогает старый плагин `sitemap`. Вы можете продолжать использовать его для других модулей (страницы, форумы и т.д.).
 - При добавлении нового языка убедитесь, что он присутствует в настройках плагина, в правилах `.htaccess` (список `(en|ru|pl|ua)`) и в функции удаления префиксов (`$knownLangs` в `sitemap_market_url`).
 
+### Связанные плагины:
+- [**sitemap_forums** – XML sitemap for forums](https://github.com/webitproff/sitemap-forums-xml-cotonti/)
+- [**sitemap_pages** – XML sitemap for pages (with multilingual support)](https://github.com/webitproff/sitemap-pages-xml-i18n-cotonti)
+- [**sitemap_users** – XML sitemap for user profiles](https://github.com/webitproff/sitemap-users-xml-cotonti)
+- [**sitemap_market** – XML sitemap for products (Market module)](https://github.com/webitproff/sitemap-market-xml-i18n-cotonti)
+
