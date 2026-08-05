@@ -27,9 +27,9 @@ Hooks=ajax
  * Support:     https://abuyfile.com/forums/cotonti/custom/plugs/
  * Source:      https://github.com/webitproff/sitemap-market-xml-i18n-cotonti
  *
- * Date:       Aug 3, 2026
+ * Date:       Aug 5, 2026
  * @package    sitemap_market
- * @version    1.0.1
+ * @version    1.1.1
  * @author     webitproff
  * @copyright  Copyright (c) webitproff 2026 | https://github.com/webitproff/sitemap-market-xml-i18n-cotonti
  * @license    BSD
@@ -73,7 +73,7 @@ $d = cot_import('d', 'G', 'INT') ?? 0;    // номер части (если к�
 $cfgPlug     = Cot::$cfg['plugin']['sitemap_market'] ?? [];
 $perpage     = (int)($cfgPlug['perpage'] ?? 50000);   // макс. URL в одном файле
 $cache_ttl   = (int)($cfgPlug['cache_ttl'] ?? 3600);  // время жизни кеша в секундах
-$defaultLang = $cfgPlug['default_lang'] ?? 'ua';       // язык по умолчанию
+$defaultLang = $cfgPlug['default_lang'] ?? Cot::$cfg['defaultlang'];       // язык по умолчанию
 
 // Определяем запрошенный язык (если не передан – берём основной)
 $reqLang = !empty($l) ? $l : $defaultLang;
