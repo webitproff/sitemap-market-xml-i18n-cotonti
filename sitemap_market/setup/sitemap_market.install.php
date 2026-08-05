@@ -16,7 +16,7 @@
  *
  * Date:       Aug 5, 2026
  * @package    sitemap_market
- * @version    1.0.1
+ * @version    1.1.1
  * @author     webitproff
  * @copyright  Copyright (c) webitproff 2026 | https://github.com/webitproff/sitemap-market-xml-i18n-cotonti
  * @license    BSD
