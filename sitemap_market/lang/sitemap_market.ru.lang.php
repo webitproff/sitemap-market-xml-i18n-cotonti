@@ -13,9 +13,9 @@
  * Plugin URI:  https://abuyfile.com/ru/market/cotonti/plugs/sitemap-market-xml-i18n
  * Source:      https://github.com/webitproff/sitemap-market-xml-i18n-cotonti
  *
- * Date: Aug 3, 2026
+ * Date: Aug 5, 2026
  * @package sitemap_market
- * @version 1.0.1
+ * @version 1.1.1
  * @author webitproff
  * @copyright Copyright (c) webitproff 2026 | https://github.com/webitproff/sitemap-market-xml-i18n-cotonti
  * @license BSD
@@ -28,7 +28,14 @@ defined('COT_CODE') or die('Wrong URL.');
 // ========================
 $L['info_name']  = 'Sitemap Market (мультиязычная карта товаров)';
 $L['info_desc']  = 'Генерирует XML-карту сайта только для товаров модуля Market с поддержкой разных языков.';
-$L['info_notes'] = 'После установки добавьте правила в .htaccess и пропишите Sitemap в robots.txt (подробности в документации).';
+$L['info_notes'] = 'After installation, add/check the rules in .htaccess and robots.txt. <strong>Details <a target="_blank" href="https://github.com/webitproff/sitemap-market-xml-i18n-cotonti/blob/main/README.md">in the README.md documentation</a></strong>.';
+
+// ========================
+// TITLES AND DESCRIPTIONS (same values, pulled by other keys)
+// ========================
+$L['sitemap_market_title']       = $L['info_name'];
+$L['sitemap_market_desc']        = $L['info_desc'];
+
 
 // ========================
 // ЧАСТОТЫ ОБНОВЛЕНИЯ (ОБЩИЕ)
